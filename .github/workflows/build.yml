@@ -9,10 +9,21 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Extract ZIP
-        run: unzip -o TimeFlow-full.zip
+        run: |
+          if [ -f "TimeFlow-full-v6.0.0.zip" ]; then
+            ZIP_FILE="TimeFlow-full-v6.0.0.zip"
+          elif [ -f "TimeFlow-full.zip" ]; then
+            ZIP_FILE="TimeFlow-full.zip"
+          else
+            ZIP_FILE=$(ls -1 *.zip | head -n 1)
+          fi
+          echo "Using ZIP: $ZIP_FILE"
+          rm -rf TimeFlow
+          unzip -o "$ZIP_FILE"
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
